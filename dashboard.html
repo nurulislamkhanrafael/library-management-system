@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — LibraDesk Library Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+
+    <div class="main-area">
+      <div id="app-topbar"></div>
+
+      <main class="page-content">
+        <!-- Quick Actions & Rules -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div class="quick-actions">
+            <a href="issue-return.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Issue / Return Book
+            </a>
+            <a href="books.html" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Manage Books
+            </a>
+            <a href="members.html" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Manage Members
+            </a>
+          </div>
+          <div class="form-hint" id="dashboard-date-label"></div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <section class="stats-grid" id="stats-grid" aria-label="Library statistics"></section>
+
+        <!-- Library Policy Banner -->
+        <section class="rule-banner" aria-label="Library borrowing rules">
+          <span class="rule-item">Max Borrow Limit: <strong>3 books / member</strong></span>
+          <span class="rule-item">Loan Period: <strong>14 days</strong></span>
+          <span class="rule-item">Late Fine: <strong>5 BDT / day</strong></span>
+          <span class="rule-item">Unpaid fines total: <strong id="total-unpaid-banner">0 BDT</strong></span>
+        </section>
+
+        <!-- Overview Tables -->
+        <section class="two-col-grid">
+          <!-- Overdue Alerts -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Overdue Books</h2>
+                <p class="card-subtitle">Active loans past their 14-day due date</p>
+              </div>
+              <a href="issue-return.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-wrap" id="overdue-table-wrap"></div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Loans &amp; Returns</h2>
+                <p class="card-subtitle">Latest borrowing activity across the library</p>
+              </div>
+              <a href="issue-return.html" class="btn btn-secondary btn-sm">Manage</a>
+            </div>
+            <div class="table-wrap" id="recent-table-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

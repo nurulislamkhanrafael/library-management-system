@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — LibraDesk Library Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+
+    <div class="main-area">
+      <div id="app-topbar"></div>
+
+      <main class="page-content">
+        <!-- Personal Summary Cards -->
+        <section class="stats-grid three-col" id="student-stats" aria-label="My library summary"></section>
+
+        <!-- Borrowing Eligibility Banner -->
+        <div id="student-status-banner" class="alert-box info"></div>
+
+        <!-- My Borrowed Books & History -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Borrowed Books &amp; Fines</h2>
+              <p class="card-subtitle">Track due dates, late days, and fine status (5 BDT/day after 14 days)</p>
+            </div>
+            <div class="tab-bar" id="student-loan-tabs" role="tablist" aria-label="Filter my loans">
+              <button type="button" class="tab-btn active" data-filter="active">Borrowed</button>
+              <button type="button" class="tab-btn" data-filter="returned">History</button>
+              <button type="button" class="tab-btn" data-filter="all">All</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="student-loans-wrap"></div>
+        </section>
+
+        <!-- Search Library Catalog -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Search Library Catalog</h2>
+              <p class="card-subtitle" id="student-books-count">Showing 0 books</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group grow">
+              <label for="student-book-search">Search Books</label>
+              <input type="search" id="student-book-search" class="form-control" placeholder="Search by title, author, or ISBN..." />
+            </div>
+
+            <div class="filter-group">
+              <label for="student-search-field">Search Field</label>
+              <select id="student-search-field" class="form-control">
+                <option value="all">All Fields</option>
+                <option value="title">Title</option>
+                <option value="author">Author</option>
+                <option value="isbn">ISBN</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="student-category-filter">Category</label>
+              <select id="student-category-filter" class="form-control">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="student-avail-filter">Availability</label>
+              <select id="student-avail-filter" class="form-control">
+                <option value="">All</option>
+                <option value="available">Available Only</option>
+                <option value="out">Out of Stock</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="student-clear-filters">Clear</button>
+          </div>
+
+          <div class="table-wrap" id="student-books-wrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
